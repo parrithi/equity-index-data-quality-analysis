@@ -53,8 +53,6 @@ The script embeds the rows from [issuers](../data/issuers.csv), [evidence](../da
 
 The test inputs are deliberately selected examples. A matching decision means a rule behaved as expected, even when the submitted value was wrong. The rules use observed values, thresholds and case types supplied by an analyst. They do not extract facts from filings or determine a country or industry classification automatically.
 
-### Verification and file integrity
+### Verification
 
 The SQL ran on PostgreSQL 19 through PGlite 0.6.3. The saved results of all 116 workbook formulas were checked against calculations or SQL outputs. The workbook was inspected programmatically and rendered for preview. A desktop Excel recalculation was outside this test.
-
-The optional [SHA256SUMS](../SHA256SUMS) file lists a digital fingerprint for each project file except itself. Comparing these fingerprints tells you whether your downloaded files match this version. From the repository root, run `sha256sum -c SHA256SUMS` on Linux. In PowerShell, compare `Get-FileHash .\workbook\Equity_Review.xlsx -Algorithm SHA256` with the workbook entry. Compare against a trusted commit to detect later changes. A checksum on its own cannot establish authorship or protect an external filing from revision.
