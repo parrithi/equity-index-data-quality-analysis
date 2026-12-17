@@ -53,13 +53,13 @@ I calculated basis points from unrounded ownership fractions. [See the calculati
 
 [![Excel Bridge worksheet with all three reconstructed closing totals and zero residuals](docs/images/Bridge.png)](workbook/Equity_Review.xlsx)
 
-**PostgreSQL** · In a fresh connection, run [review.sql](sql/review.sql). The script uses temporary tables and includes its own inputs. The optional [scenario tests](sql/scenarios.sql) change those inputs and roll them back in the same session.
+**PostgreSQL** · In a fresh connection, run [review.sql](sql/review.sql). The script uses temporary tables and includes its own inputs.
 
 ```bash
-psql -X -v ON_ERROR_STOP=1 -d your_database -f sql/review.sql -f sql/scenarios.sql
+psql -X -v ON_ERROR_STOP=1 -d your_database -f sql/review.sql
 ```
 
-One test deliberately overstates both issuance and cancellation by 223,060. The closing balance still agrees. A separate comparison against the allotment notice catches both errors.
+The final query shows all 18 sample records. The `decision` column gives the action for each record. The `test_ok` column shows whether that action matches the expected result.
 
 [Workbook and report previews](docs/guide.md) · [Run instructions and expected outputs](docs/guide.md#running-the-checks) · [Source register](data/evidence.csv)
 

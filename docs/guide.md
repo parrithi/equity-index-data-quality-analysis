@@ -31,15 +31,15 @@ The previews are rendered from the saved files. Download the workbook to inspect
 
 ## Running the checks
 
-Run these commands from a clone of the repository, using a PostgreSQL database where you can create temporary tables. Replace `your_database` with its name.
+Run this command from the repository root using a PostgreSQL database where you can create temporary tables. Replace `your_database` with its name.
 
 ```bash
-psql -X -v ON_ERROR_STOP=1 -d your_database -f sql/review.sql -f sql/scenarios.sql
+psql -X -v ON_ERROR_STOP=1 -d your_database -f sql/review.sql
 ```
 
-In pgAdmin, open a fresh Query Tool session and execute [review.sql](../sql/review.sql) in full. For the optional stress tests, execute [scenarios.sql](../sql/scenarios.sql) in the same session after the first file completes. The second file uses its own transaction and rolls back the test changes. Start a new connection for another run.
+In pgAdmin, open a fresh Query Tool session and execute [review.sql](../sql/review.sql) in full. Start a new connection for another run.
 
-The first script embeds the rows from [issuers](../data/issuers.csv), [evidence](../data/evidence.csv), [fixtures](../data/fixtures.csv) and [tickets](../data/tickets.csv). Editing a CSV does not update the workbook or the script. In the case inputs, 13.37 means 13.37%. The ownership worksheet stores proportions and formats them as percentages.
+The script embeds the rows from [issuers](../data/issuers.csv), [evidence](../data/evidence.csv), [fixtures](../data/fixtures.csv) and [tickets](../data/tickets.csv). Editing a CSV does not update the workbook or the script. In the case inputs, 13.37 means 13.37%. The ownership worksheet stores proportions and formats them as percentages.
 
 ### Expected results
 
@@ -53,12 +53,8 @@ The first script embeds the rows from [issuers](../data/issuers.csv), [evidence]
 
 The test inputs are deliberately selected examples. A matching decision means a rule behaved as expected, even when the submitted value was wrong. The rules use observed values, thresholds and case types supplied by an analyst. They do not extract facts from filings or determine a country or industry classification automatically.
 
-### Why test a zero residual?
-
-An extra 223,060 shares issued and an extra 223,060 shares cancelled would leave the reconstructed close unchanged. The [scenario script](../sql/scenarios.sql) introduces those two errors together. The plan reconciliation and the second starting balance still flag them. Other tests cover a corrected submission, late and missing information, a duplicate allotment and a one-share error.
-
 ### Verification and file integrity
 
 The SQL ran on PostgreSQL 19 through PGlite 0.6.3. The saved results of all 116 workbook formulas were checked against calculations or SQL outputs. The workbook was inspected programmatically and rendered for preview. A desktop Excel recalculation was outside this test.
 
-The [checksum manifest](../SHA256SUMS) covers every other distributed file. From the repository root, run `sha256sum -c SHA256SUMS` on Linux. In PowerShell, compare `Get-FileHash .\workbook\Equity_Review.xlsx -Algorithm SHA256` with the workbook entry. Compare against a trusted commit to detect later changes. A checksum on its own cannot establish authorship or protect an external filing from revision.
+The optional [SHA256SUMS](../SHA256SUMS) file lists a digital fingerprint for each project file except itself. Comparing these fingerprints tells you whether your downloaded files match this version. From the repository root, run `sha256sum -c SHA256SUMS` on Linux. In PowerShell, compare `Get-FileHash .\workbook\Equity_Review.xlsx -Algorithm SHA256` with the workbook entry. Compare against a trusted commit to detect later changes. A checksum on its own cannot establish authorship or protect an external filing from revision.
