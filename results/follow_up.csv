@@ -1,0 +1,6 @@
+ticket,id,topic,limit_h,elapsed_h,state,hours_left,timing
+T01,Q01,Missing shares,4,3,Closed,1,Met
+T02,Q03,Promoter percentage,8,5,Closed,3,Met
+T03,Q05,Evidence request,8,10,Open,-2,Overdue
+T04,Q15,Float challenge,12,6,Open,6,Within time
+T05,Q14,Industry question,24,18,Closed,6,Met

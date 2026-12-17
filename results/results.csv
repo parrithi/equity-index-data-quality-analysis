@@ -1,0 +1,19 @@
+id,item,decision,expected,test_ok
+Q01,Missing allotment,Correct,Correct,true
+Q02,Treasury deducted twice,Correct,Correct,true
+Q03,Promoter %,Correct,Correct,true
+Q04,Ownership total %,Hold,Hold,true
+Q05,Source count,Request,Request,true
+Q06,Evidence year,Request,Request,true
+Q07,Copies of event,Hold,Hold,true
+Q08,Shares in units,Correct,Correct,true
+Q09,Effective day,Defer,Defer,true
+Q10,Publication day,Review,Review,true
+Q11,Public % after buy,Correct,Correct,true
+Q12,Public % after sale,Correct,Correct,true
+Q13,Country conflicts,Escalate,Escalate,true
+Q14,Segment reports,Research,Research,true
+Q15,Float evidence,Hold,Hold,true
+Q16,TCS closing,Pass,Pass,true
+Q17,Wipro closing,Pass,Pass,true
+Q18,Cutoff boundary,Pass,Pass,true

@@ -1,0 +1,4 @@
+ticker,total_change,promoter_change,before_pct,after_pct,gain_bp,needed_m,net_reduction_m,extra_m,non_promoter_pct
+INFY,-99776940,0,13.05,13.37,32.1,13.02,0.00,13.02,86.6318
+TCS,-40963855,-25427445,72.30,72.41,11.6,29.62,25.43,4.19,27.5872
+WIPRO,-269662921,-193529799,72.91,72.97,5.9,196.61,193.53,3.08,27.0303

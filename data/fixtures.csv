@@ -1,0 +1,19 @@
+id,item,observed,op,target,expected,remedy
+Q01,Missing allotment,4054401349,=,4054624409,Correct,Add the employee allotment once.
+Q02,Treasury deducted twice,90,=,100,Correct,The 100 outstanding already excludes 10 treasury.
+Q03,Promoter %,13.05,=,13.37,Correct,Use the closing share count for INFY.
+Q04,Ownership total %,104,=,100,Hold,Check overlapping categories.
+Q05,Source count,0,>=,1,Request,Obtain the original filing.
+Q06,Evidence year,2024,=,2025,Request,Obtain the 2025 disclosure for this cycle.
+Q07,Copies of event,2,=,1,Hold,Compare IDs before removing a duplicate.
+Q08,Shares in units,10,=,100000000,Correct,Convert 10 crore to individual shares.
+Q09,Effective day,12,<=,10,Defer,The event falls after the snapshot.
+Q10,Publication day,11,<=,10,Review,Check rules for late evidence.
+Q11,Public % after buy,60,=,40,Correct,Founder buys 20 of 100 from the public.
+Q12,Public % after sale,40,=,60,Correct,Founder sells 20 back to the public.
+Q13,Country conflicts,1,=,0,Escalate,Confirm incorporation and eligible listings.
+Q14,Segment reports,0,>=,1,Research,Obtain revenue detail for ICB review.
+Q15,Float evidence,0,>=,1,Hold,Review the holder register before using a float.
+Q16,TCS closing,3618087518,=,3618087518,Pass,Matched control record.
+Q17,Wipro closing,5219179072,=,5219179072,Pass,Matched control record.
+Q18,Cutoff boundary,10,<=,10,Pass,Same-day event allowed in this exercise.
